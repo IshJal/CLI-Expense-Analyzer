@@ -74,17 +74,17 @@ def get_menu_choice():
 def add_new_expense(file_name):
     print("Adding a new expense. Please follow the instructions....")
     while True:
-        date = input("Date: ").strip()
+        date = input("Enter a Date: ").strip()
         try:
             datetime.strptime(date, "%Y-%m-%d")
             break
         except ValueError:
             print("Invalid date format. Please make sure the date is of YYYY-MM-DD format")
 
-    category = input("Category: ").strip()
+    category = input("Enter a Category: ").strip()
 
     while True:
-        amount = input("Amount: ").strip()
+        amount = input("Enter a Amount: ").strip()
         try:
             amount = float(amount)
             if amount < 0:
@@ -94,14 +94,14 @@ def add_new_expense(file_name):
         except ValueError:
             print("Invalid amount.Please enter a number")
 
-    description = input("Description: ").strip()
+    description = input("Enter a Description: ").strip()
 
     try:
         with open(file_name, "a", newline="") as file:
             writer = csv.writer(file)
             writer.writerow([date, category, amount, description])
         print("Expense added sucessfully!\n")
-        input("Press Enter to return to the menu....")
+        input("Press Enter to return to the main menu....")
     except OSError:
         print("Error: Unable to write to this file")
 
@@ -139,7 +139,7 @@ def print_total_expense(file_name):
         print("No expenses recorded yet.\n")
     else:
         print(f"Total expenses: ${total:.2f}.\n")
-    input("Press Enter to return to the menu....")
+    input("Press Enter to return to the main menu....")
 
 # ----------------CALCULATE EXPENSES BY CATEGORY (from the csv file)----------------
 
@@ -175,7 +175,7 @@ def print_expense_by_category(file_name):
         table = [[cat, f"${total:.2f}"] for cat, total in category_totals.items()]
         print(tabulate(table, headers=["Category", "Total"], tablefmt="grid"))
         print()
-    input("Press Enter to return to the menu....")
+    input("Press Enter to return to the main menu....")
 
 # ---------------------VIEW HIGHEST EXPENSE (from the csv file)---------------------
 
@@ -220,7 +220,7 @@ def print_highest_expense(file_name):
         print(tabulate(table, headers=["Date", "Category",
               "Amount", "Description"], tablefmt="grid"))
         print()
-    input("Press Enter to return to the menu....")
+    input("Press Enter to return to the main menu....")
 
 # ------------------VIEW MONTHLY SUMMARY (from the csv file)-------------------
 
@@ -269,7 +269,7 @@ def print_monthly_summary(file_name):
                  for month, total in sorted(summary.items())]
         print(tabulate(table, headers=["Month", "Total"], tablefmt="grid"))
         print()
-    input("Press Enter to return to the menu....")
+    input("Press Enter to return to the main menu....")
 
 # --------------------------------------MAIN------------------------------------------
 
