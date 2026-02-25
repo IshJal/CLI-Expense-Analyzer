@@ -74,17 +74,17 @@ def get_menu_choice():
 def add_new_expense(file_name):
     print("Adding a new expense. Please follow the instructions....")
     while True:
-        date = input("Enter a Date: ").strip()
+        date = input("Date: ").strip()
         try:
             datetime.strptime(date, "%Y-%m-%d")
             break
         except ValueError:
             print("Invalid date format. Please make sure the date is of YYYY-MM-DD format")
 
-    category = input("Enter a Category: ").strip()
+    category = input("Category: ").strip()
 
     while True:
-        amount = input("Enter a Amount: ").strip()
+        amount = input("Amount: ").strip()
         try:
             amount = float(amount)
             if amount < 0:
@@ -94,7 +94,7 @@ def add_new_expense(file_name):
         except ValueError:
             print("Invalid amount.Please enter a number")
 
-    description = input("Enter a Description: ").strip()
+    description = input("Description: ").strip()
 
     try:
         with open(file_name, "a", newline="") as file:
